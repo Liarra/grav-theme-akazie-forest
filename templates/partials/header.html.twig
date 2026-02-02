@@ -79,4 +79,20 @@
         </div>
     </div>
 </header>
-<div class="graybar"></div>
+{% if page.children.visible.count > 0 %}
+<div class="graybar">
+    <div class="container-fluid cs-padding">
+        <div class="row">
+            <div class="col-12">
+                <ul class="graybar-nav">
+                    {% for child in page.children.visible %}
+                    <li{% if child.active %} class="active"{% endif %}>
+                        <a href="{{ child.url }}">{{ child.menu }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
